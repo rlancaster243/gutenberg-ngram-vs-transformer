@@ -10,7 +10,7 @@ Requires a frozen `data/corpus_manifest.json` in the repo (built via `python -m 
 
 1. Verifies manifest hashes against freshly downloaded or cached text.
 2. Trains the subword tokenizer on **train** books only.
-3. Trains the ~5M-parameter Transformer (60 min / 5M token cap) and selects the checkpoint on **validation** loss.
+3. Trains the Transformer (~5.3M parameters (5,322,240); 60-minute wall-clock cap and 5,000,000-token training cap) and selects the checkpoint on **validation** loss.
 4. Fits the smoothed n-gram on **train** and tunes order on **validation** only (runs **after** Transformer training — no Python thread overlap with PyTorch).
 5. Scores both models on **test** books with identical next-token targets.
 6. Writes `artifacts/run_receipt.json` (including per-stage peak RSS in `stage_peak_rss_mib`).

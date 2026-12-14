@@ -42,7 +42,7 @@ jobs:
               print(f"profile projection {mins:.1f}m exceeds VM experiment timeout", file=sys.stderr)
               sys.exit(1)
           PY
-      - name: Nanochat parameter budget (recorded in CI log)
+      - name: Nanochat parameter count (recorded in CI log)
         run: |
           python -c "from gutenberg_experiment.nanochat.model import build_gpt_for_budget; _, info = build_gpt_for_budget(); print(f'NANOCHAT_DEPTH={info.depth} NON_EMBED={info.param_non_embedding} TOTAL={info.param_total}')"
       - name: Canary fixture
