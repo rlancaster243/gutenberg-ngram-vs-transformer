@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Shell scripts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          for s in scripts/*.sh; do
+            bash -n "$s"
+            shellcheck -x "$s"
+          done
+      - name: Unit tests
+        run: |
+          pytest -q tests/test_ngram_memory.py
+          pytest -q --ignore=tests/test_ngram_memory.py
+      - name: Profile extrapolation
+        run: |
+          python -m gutenberg_experiment.pipeline.profile_run > "${RUNNER_TEMP}/profile.json"
+          python - "${RUNNER_TEMP}/profile.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text())
+          if not report["under_vm_timeout"]:
+              mins = report["projected_total_minutes"]
+              print(f"profile projection {mins:.1f}m exceeds VM experiment timeout", file=sys.stderr)
+              sys.exit(1)
+          PY
+      - name: Nanochat parameter budget (recorded in CI log)
+        run: |
+          python -c "from gutenberg_experiment.nanochat.model import build_gpt_for_budget; _, info = build_gpt_for_budget(); print(f'NANOCHAT_DEPTH={info.depth} NON_EMBED={info.param_non_embedding} TOTAL={info.param_total}')"
+      - name: Canary fixture
+        run: |
+          python -m gutenberg_experiment canary --seed 0 | tee "${RUNNER_TEMP}/canary.json"
+          cat "${RUNNER_TEMP}/canary.json"

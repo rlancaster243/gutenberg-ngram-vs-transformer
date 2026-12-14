@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "source": "Project Gutenberg plaintext headers and ebook pages",
+  "books": {
+    "1342": {
+      "title": "Pride and Prejudice",
+      "author": "Austen, Jane, 1775-1817",
+      "header_title_line": "Title: Pride and Prejudice",
+      "header_author_line": "Author: Jane Austen"
+    },
+    "84": {
+      "title": "Frankenstein; or, The modern Prometheus",
+      "author": "Shelley, Mary Wollstonecraft, 1797-1851",
+      "header_title_line": "Title: Frankenstein; or, The modern Prometheus",
+      "header_author_line": "Author: Mary Wollstonecraft Shelley"
+    },
+    "2701": {
+      "title": "Moby Dick; Or, The Whale",
+      "author": "Melville, Herman, 1819-1891",
+      "header_title_line": "Title: Moby Dick; Or, The Whale",
+      "header_author_line": "Author: Herman Melville"
+    },
+    "74": {
+      "title": "The Adventures of Tom Sawyer, Complete",
+      "author": "Twain, Mark, 1835-1910",
+      "header_title_line": "Title: The Adventures of Tom Sawyer, Complete",
+      "header_author_line": "Author: Mark Twain"
+    },
+    "11": {
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Carroll, Lewis, 1832-1898",
+      "header_title_line": "Title: Alice's Adventures in Wonderland",
+      "header_author_line": "Author: Lewis Carroll"
+    },
+    "829": {
+      "title": "Gulliver's Travels into Several Remote Nations of the World",
+      "author": "Swift, Jonathan, 1667-1745",
+      "header_title_line": "Title: Gulliver's Travels into Several Remote Nations of the World",
+      "header_author_line": "Author: Jonathan Swift"
+    },
+    "98": {
+      "title": "A Tale of Two Cities",
+      "author": "Dickens, Charles, 1812-1870",
+      "header_title_line": "Title: A Tale of Two Cities",
+      "header_author_line": "Author: Charles Dickens"
+    },
+    "1400": {
+      "title": "Great Expectations",
+      "author": "Dickens, Charles, 1812-1870",
+      "header_title_line": "Title: Great Expectations",
+      "header_author_line": "Author: Charles Dickens"
+    },
+    "345": {
+      "title": "Dracula",
+      "author": "Stoker, Bram, 1847-1912",
+      "header_title_line": "Title: Dracula",
+      "header_author_line": "Author: Bram Stoker"
+    },
+    "1184": {
+      "title": "The Count of Monte Cristo",
+      "author": "Dumas, Alexandre, 1802-1870; Maquet, Auguste, 1813-1888",
+      "header_title_line": "Title: The Count of Monte Cristo",
+      "header_author_line": "Author: Alexandre Dumas"
+    },
+    "5200": {
+      "title": "Metamorphosis",
+      "author": "Kafka, Franz, 1883-1924",
+      "header_title_line": "Title: Metamorphosis",
+      "header_author_line": "Author: Franz Kafka"
+    },
+    "2554": {
+      "title": "Crime and Punishment",
+      "author": "Dostoyevsky, Fyodor, 1821-1881",
+      "header_title_line": "Title: Crime and Punishment",
+      "header_author_line": "Author: Fyodor Dostoyevsky"
+    },
+    "135": {
+      "title": "Les Misérables",
+      "author": "Hugo, Victor, 1802-1885",
+      "header_title_line": "Title: Les Misérables",
+      "header_author_line": "Author: Victor Hugo"
+    },
+    "2600": {
+      "title": "War and Peace",
+      "author": "Tolstoy, Leo, graf, 1828-1910",
+      "header_title_line": "Title: War and Peace",
+      "header_author_line": "Author: graf Leo Tolstoy"
+    },
+    "1260": {
+      "title": "Jane Eyre: An Autobiography",
+      "author": "Brontë, Charlotte, 1816-1855",
+      "header_title_line": "Title: Jane Eyre: An Autobiography",
+      "header_author_line": "Author: Charlotte Brontë"
+    },
+    "768": {
+      "title": "Wuthering Heights",
+      "author": "Brontë, Emily, 1818-1848",
+      "header_title_line": "Title: Wuthering Heights",
+      "header_author_line": "Author: Emily Brontë"
+    },
+    "33901": {
+      "title": "The Little Minister",
+      "author": "Barrie, J. M. (James Matthew), 1860-1937",
+      "header_title_line": "Title: The Little Minister",
+      "header_author_line": "Author: J. M. Barrie"
+    },
+    "174": {
+      "title": "The Picture of Dorian Gray",
+      "author": "Wilde, Oscar, 1854-1900",
+      "header_title_line": "Title: The Picture of Dorian Gray",
+      "header_author_line": "Author: Oscar Wilde"
+    },
+    "43": {
+      "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+      "author": "Stevenson, Robert Louis, 1850-1894",
+      "header_title_line": "Title: The strange case of Dr. Jekyll and Mr. Hyde",
+      "header_author_line": "Author: Robert Louis Stevenson"
+    },
+    "120": {
+      "title": "Treasure Island",
+      "author": "Stevenson, Robert Louis, 1850-1894",
+      "header_title_line": "Title: Treasure Island",
+      "header_author_line": "Author: Robert Louis Stevenson"
+    },
+    "215": {
+      "title": "The call of the wild",
+      "author": "London, Jack, 1876-1916",
+      "header_title_line": "Title: The call of the wild",
+      "header_author_line": "Author: Jack London"
+    },
+    "2814": {
+      "title": "Dubliners",
+      "author": "Joyce, James, 1882-1941",
+      "header_title_line": "Title: Dubliners",
+      "header_author_line": "Author: James Joyce"
+    },
+    "131": {
+      "title": "The Pilgrim's Progress from this world to that which is to come Delivered under the similitude of a dream, by John Bunyan",
+      "author": "Bunyan, John, 1628-1688",
+      "header_title_line": "Title: The Pilgrim's Progress from this world to that which is to come",
+      "header_author_line": "Author: John Bunyan"
+    },
+    "408": {
+      "title": "The Souls of Black Folk",
+      "author": "Du Bois, W. E. B. (William Edward Burghardt), 1868-1963",
+      "header_title_line": "Title: The Souls of Black Folk",
+      "header_author_line": "Author: W. E. B. Du Bois"
+    },
+    "82": {
+      "title": "Ivanhoe: A Romance",
+      "author": "Scott, Walter, 1771-1832",
+      "header_title_line": "Title: Ivanhoe: A Romance",
+      "header_author_line": "Author: Walter Scott"
+    },
+    "6133": {
+      "title": "The Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
+      "author": "Leblanc, Maurice, 1864-1941",
+      "header_title_line": "Title: The Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
+      "header_author_line": "Author: Maurice Leblanc"
+    },
+    "2852": {
+      "title": "The Hound of the Baskervilles",
+      "author": "Doyle, Arthur Conan, 1859-1930",
+      "header_title_line": "Title: The Hound of the Baskervilles",
+      "header_author_line": "Author: Arthur Conan Doyle"
+    },
+    "16389": {
+      "title": "The Enchanted April",
+      "author": "Von Arnim, Elizabeth, 1866-1941",
+      "header_title_line": "Title: The Enchanted April",
+      "header_author_line": "Author: Elizabeth Von Arnim"
+    },
+    "514": {
+      "title": "Little Women",
+      "author": "Alcott, Louisa May, 1832-1888",
+      "header_title_line": "Title: Little Women",
+      "header_author_line": "Author: Louisa May Alcott"
+    },
+    "35": {
+      "title": "The Time Machine",
+      "author": "Wells, H. G. (Herbert George), 1866-1946",
+      "header_title_line": "Title: The Time Machine",
+      "header_author_line": "Author: H. G. Wells"
+    }
+  }
+}

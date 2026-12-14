@@ -1,0 +1,7 @@
+*** START OF THE PROJECT GUTENBERG EBOOK CANARY VALIDATION ***
+
+The validation volume held unseen paragraphs for checking loss and
+scoring targets. Identical windows must align when models compared their
+next-token guesses on this held-out canary text.
+
+*** END OF THE PROJECT GUTENBERG EBOOK CANARY VALIDATION ***

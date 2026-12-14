@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rights": "U.S. public domain (Project Gutenberg) — synthetic fixtures for CI",
+  "notes": "Canary: 2 train, 1 validation, no test books.",
+  "expected_splits": {"train": 2, "validation": 1, "test": 0},
+  "books": [
+    {"gutenberg_id": 90001, "title": "Canary Train A", "author": "Fixture Author", "split": "train"},
+    {"gutenberg_id": 90002, "title": "Canary Train B", "author": "Fixture Author Two", "split": "train"},
+    {"gutenberg_id": 90003, "title": "Canary Validation", "author": "Fixture Author Three", "split": "validation"}
+  ]
+}
