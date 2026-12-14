@@ -1,10 +1,10 @@
 # gutenberg-ngram-vs-transformer
 
-A small comparison of a smoothed n-gram language model against two small neural language models (a Transformer and a vendored nanochat GPT), with a pre-declared pass bar. All three are trained on 30 public-domain English fiction books from [Project Gutenberg](https://www.gutenberg.org/) and scored in bits per byte on five held-out books.
+A small comparison of a smoothed n-gram language model against two small neural language models (a Transformer and a vendored nanochat GPT), with a pre-declared pass bar. The Transformer has ~5.3M parameters (5,322,240), and both neural models train under a 5,000,000-token training cap. All three are trained on 30 public-domain English fiction books from [Project Gutenberg](https://www.gutenberg.org/) and scored in bits per byte on five held-out books.
 
 ## Question and outcome
 
-**Question.** At roughly 5 million training tokens, can a small neural language model beat a smoothed n-gram baseline on held-out books by at least 5%?
+**Question.** At a 5,000,000-token training cap, can a small neural language model beat a smoothed n-gram baseline on held-out books by at least 5%?
 
 **Outcome (GPU run 9, seed 42).** No. The order-3 n-gram had the lowest test bits per byte of the three models, and it was best on all five test books. The pre-declared pass bar was missed.
 
@@ -28,7 +28,7 @@ On the pass-bar metric (mean nats per token, Transformer against n-gram, same to
 
 **Smoothed n-gram.** Counts over tokenizer ids with interpolated absolute discounting (discount 0.75) and back-off to shorter histories, ending in a continuation-count unigram (`gutenberg_experiment/models/ngram.py`). Orders 3 to 7 are fit once on the train split and the order is chosen on validation; the selected order was **3**. There is no gradient training and there are no learned weights. See [Models and parameter sizes](#models-and-parameter-sizes).
 
-**Transformer.** A pre-norm causal decoder (4 layers, width 256, 4 heads, feed-forward 1024, GELU, dropout 0.1, learned positions, output projection tied to the token embedding), trained with AdamW (learning rate 3e-4, weight decay 0.01, gradient clipping at 1.0), batch size 16 sequences of 256 tokens. Training stops at 5,000,000 tokens or 60 minutes, whichever comes first. Every 100 steps the validation loss is computed and the best checkpoint is kept for scoring. The configuration comes from `default_config_for_budget()` in `gutenberg_experiment/models/transformer.py`.
+**Transformer.** A pre-norm causal decoder (4 layers, width 256, 4 heads, feed-forward 1024, GELU, dropout 0.1, learned positions, output projection tied to the token embedding), trained with AdamW (learning rate 3e-4, weight decay 0.01, gradient clipping at 1.0), batch size 16 sequences of 256 tokens. Training stops at the 5,000,000-token training cap or after 60 minutes, whichever comes first. Every 100 steps the validation loss is computed and the best checkpoint is kept for scoring. The configuration comes from `default_config_for_budget()` in `gutenberg_experiment/models/transformer.py`.
 
 **nanochat.** A vendored subset of the nanochat GPT (MIT licensed, pinned to commit `92d63d4`, see `third_party/nanochat`), built at depth 4 with width 256, trained with the model's own optimizer setup at batch size 4 sequences of 256 tokens, under the same two stopping caps. Compute dtype was bf16 and `torch.compile` was on. This arm is exploratory; it is not part of the pass bar.
 
@@ -99,7 +99,7 @@ Relative improvement of the Transformer over the n-gram: -0.0531 (a negative val
 
 ## What this does and does not show
 
-- It shows that, at about 11.5 million parameters or fewer and about 5 million training tokens, a smoothed order-3 n-gram beat both neural models on held-out fiction in bits per byte, on every test book.
+- It shows that, at up to ~11.5M parameters (11,534,418, nanochat) and a 5,000,000-token training cap, a smoothed order-3 n-gram beat both neural models on held-out fiction in bits per byte, on every test book.
 - It shows that the pipeline runs end to end on a single cloud GPU and saves its results reliably.
 - It does **not** show that neural models cannot win at larger scale. Both neural models were small and trained on a small token budget, on one seed, on five test books.
 - The nanochat arm is exploratory, and its tokenizer differs from the other two models; bits per byte is what makes the three scores comparable.

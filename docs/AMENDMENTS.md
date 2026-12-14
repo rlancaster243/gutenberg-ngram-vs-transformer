@@ -4,7 +4,7 @@ PASS_BAR.md stays fixed. This file records owner-approved interpretations and co
 
 ## Training token floor when the 60-minute wall cap wins (owner)
 
-If Transformer training stops on the **60-minute wall clock** before processing the full **5M-token** budget, a run is **not** classified as **Inconclusive** solely for that reason when at least **3.7M** training tokens were processed. Outcome logic lives in `gutenberg_experiment.eval.outcome` (`TRANSFORMER_MIN_TOKENS_WALL_CLOCK_OUTCOME`). PASS_BAR.md row for Inconclusive is unchanged; this amendment constrains how we apply it.
+If Transformer training stops on the **60-minute wall clock** before processing the full **5,000,000-token** training cap, a run is **not** classified as **Inconclusive** solely for that reason when at least **3.7M** training tokens were processed. Outcome logic lives in `gutenberg_experiment.eval.outcome` (`TRANSFORMER_MIN_TOKENS_WALL_CLOCK_OUTCOME`). PASS_BAR.md row for Inconclusive is unchanged; this amendment constrains how we apply it.
 
 ## Compute shape for GCP runs (ops, not preregistration)
 

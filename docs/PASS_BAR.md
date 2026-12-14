@@ -15,10 +15,10 @@ The experiment **passes** if **both**:
 |--------|--------|
 | **Pass** | Run again with a **second random seed** before any scaling work. |
 | **Miss** | **Keep the negative result**; do not scale model size or data yet. |
-| **Inconclusive** | Time cap hit before the 5M-token training budget, or a data/manifest/scoring integrity check fails — **fix the blocker** (no extra books or parameters). |
+| **Inconclusive** | Time cap hit before the 5,000,000-token training cap, or a data/manifest/scoring integrity check fails — **fix the blocker** (no extra books or parameters). |
 
-## Training budget (Transformer)
+## Training cap (Transformer)
 
-Stop at **60 minutes wall clock** or **5 million training tokens processed**, whichever comes first.
+Stop at **60 minutes wall clock** or **5,000,000 training tokens processed**, whichever comes first.
 
 This document is fixed for v1; results are interpreted against these rules only.

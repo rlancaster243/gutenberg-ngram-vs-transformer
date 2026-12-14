@@ -13,7 +13,7 @@ Cloud Run is better for short HTTP/request jobs; this experiment is closer to a 
 ## Operator prerequisites
 
 - `gcloud` CLI authenticated (`gcloud auth login` — credentials stay on the operator machine, never in this repo).
-- Billing enabled on the target GCP project (operator responsibility; the repo assumes **$0 paid APIs** but GCE may incur small VM charges).
+- A GCP project with Compute Engine and Cloud Storage available (operator responsibility). The experiment calls no third-party API services, and the VM deletes itself after the run.
 - A **local git checkout** of this repository at the commit you want to run (the launcher packs `git rev-parse HEAD` — no GitHub access on the VM).
 
 ## Usage
@@ -110,7 +110,7 @@ That downloads `gs://${PROJECT_ID}-gutenberg-results/<instance>/` (receipt, mani
 
 ### Wall-time estimate
 
-Before launching, run `python -m gutenberg_experiment.pipeline.profile_run` locally or in CI. The report projects for **`e2-highmem-4`** (the launcher default): Transformer from micro-benchmark throughput (no artificial throughput *ceiling*), n-gram and test stages from **measured full-corpus** wall times on e2-standard-2 **without** vCPU scaling (single-threaded Python), plus measured tokenizer/encode/manifest constants. Expect roughly **80+ minutes** total when training hits the 60-minute cap. If `under_vm_timeout` is false, the projection exceeds the **105-minute** experiment timeout — do not shorten PASS_BAR budgets; revisit ops shape or scope. Machine type is an **ops** choice documented in [AMENDMENTS.md](./AMENDMENTS.md), not in PASS_BAR.md.
+Before launching, run `python -m gutenberg_experiment.pipeline.profile_run` locally or in CI. The report projects for **`e2-highmem-4`** (the launcher default): Transformer from micro-benchmark throughput (no artificial throughput *ceiling*), n-gram and test stages from **measured full-corpus** wall times on e2-standard-2 **without** vCPU scaling (single-threaded Python), plus measured tokenizer/encode/manifest constants. Expect roughly **80+ minutes** total when training hits the 60-minute cap. If `under_vm_timeout` is false, the projection exceeds the **105-minute** experiment timeout — do not shorten the PASS_BAR training limits; revisit ops shape or scope. Machine type is an **ops** choice documented in [AMENDMENTS.md](./AMENDMENTS.md), not in PASS_BAR.md.
 
 Full runs log `NGRAM peak_rss_mib=…` on serial output when n-gram fitting completes. The run receipt records **peak RSS per pipeline stage** in `stage_peak_rss_mib`.
 
