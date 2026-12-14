@@ -1,0 +1,123 @@
+{
+  "abort_reason": null,
+  "arms": [
+    "nanochat",
+    "ngram",
+    "transformer"
+  ],
+  "bits_per_byte": {
+    "test_mean": {
+      "nanochat": 1.7637384701988363,
+      "ngram": 1.5613122601352774,
+      "transformer": 1.6446074168189646
+    },
+    "validation": {
+      "nanochat": 1.906105967122453,
+      "ngram": 1.7236039757575474,
+      "transformer": 1.7953559129016365
+    }
+  },
+  "corpus_manifest_sha256": "97a9b8996f8635ca28a85779ec879303be872e18facbeba9be850d94c78f9a61",
+  "device": "cuda",
+  "git_commit": "c45ec2028cd9a810332fec43beecf5c330b597b2",
+  "hardware": "cuda:NVIDIA L4",
+  "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2404-nvidia-580-v20261208",
+  "last_completed_stage": "test_eval",
+  "mode": "full",
+  "nanochat": {
+    "depth": 4,
+    "model_dim": 256,
+    "param_non_embedding": 5242962,
+    "param_total": 11534418,
+    "pin": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "stopped_reason": "token_budget",
+    "stopping_cap": "min(3600s wall, 5000000 tokens)",
+    "tokens_processed": 5000192,
+    "vocab_size": 8192,
+    "wall_seconds": 1867.2858482840002,
+    "window_pattern": "L"
+  },
+  "nanochat_compute_dtype": "bf16",
+  "nanochat_tokenizer_sha256": "a48d3e0905f03ccf0fb57aed9f75b0322b5de2304ed21478ac9af47d6409553f",
+  "ngram_order": 3,
+  "pass_bar": {
+    "inconclusive_training_budget": false,
+    "integrity_ok": true,
+    "ngram_mean_nats": 4.8560982156329064,
+    "outcome": "Miss",
+    "outcome_note": null,
+    "pass": false,
+    "relative_improvement": -0.05313487017658709,
+    "training_stopped_reason": "budget",
+    "training_tokens_processed": 5001216,
+    "transformer_book_wins": 0,
+    "transformer_mean_nats": 5.114126363885317
+  },
+  "per_book": [
+    {
+      "gutenberg_id": 6133,
+      "nanochat_bpb": 1.7207061712110099,
+      "nanochat_nats_per_token": 4.296148431470803,
+      "ngram_bpb": 1.5281364206027443,
+      "ngram_nats_per_token": 4.618294176012508,
+      "transformer_bpb": 1.6367184026341788,
+      "transformer_nats_per_token": 4.946447827030549
+    },
+    {
+      "gutenberg_id": 2852,
+      "nanochat_bpb": 1.7872664666814888,
+      "nanochat_nats_per_token": 4.839809846898829,
+      "ngram_bpb": 1.505260637368288,
+      "ngram_nats_per_token": 5.194175325618501,
+      "transformer_bpb": 1.5733138340434771,
+      "transformer_nats_per_token": 5.429005323212003
+    },
+    {
+      "gutenberg_id": 16389,
+      "nanochat_bpb": 1.7708348782547325,
+      "nanochat_nats_per_token": 4.464045075061274,
+      "ngram_bpb": 1.6028462449149279,
+      "ngram_nats_per_token": 4.872888093490978,
+      "transformer_bpb": 1.6543276623446976,
+      "transformer_nats_per_token": 5.0293992280960085
+    },
+    {
+      "gutenberg_id": 514,
+      "nanochat_bpb": 1.7872423279364493,
+      "nanochat_nats_per_token": 4.418081074718507,
+      "ngram_bpb": 1.591606547017848,
+      "ngram_nats_per_token": 4.796024075778096,
+      "transformer_bpb": 1.6648313770538377,
+      "transformer_nats_per_token": 5.016674119529995
+    },
+    {
+      "gutenberg_id": 35,
+      "nanochat_bpb": 1.7526425069105016,
+      "nanochat_nats_per_token": 4.458646611170375,
+      "ngram_bpb": 1.5787114507725786,
+      "ngram_nats_per_token": 4.7991094072644485,
+      "transformer_bpb": 1.6938458080186323,
+      "transformer_nats_per_token": 5.149105321558029
+    }
+  ],
+  "python_version": "3.12.3",
+  "runtime_seconds": 3394.4867899590004,
+  "seed": 42,
+  "stage": "done",
+  "stage_peak_rss_mib": {
+    "build_manifest": 554.18359375,
+    "cuda_preflight": 2145.22265625,
+    "encode_corpus": 1403.2109375,
+    "nanochat_train": 8805.0625,
+    "ngram_fit": 8185.21484375,
+    "test_eval": 8805.0625,
+    "tokenizer": 687.3515625,
+    "transformer_train": 2374.671875
+  },
+  "status": "complete",
+  "tokenizer_sha256": "7f01e1f4ae29263f18bb6fe828aa2901c8c381082d7b7b691b265ca922ec5646",
+  "tokens_processed": 5001216,
+  "torch_compile": true,
+  "torch_cuda_version": "12.4",
+  "torch_version": "2.6.0+cu124"
+}
