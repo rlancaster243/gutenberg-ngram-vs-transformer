@@ -1,4 +1,4 @@
-"""~5M-parameter causal Transformer LM."""
+"""~5.3M-parameter (5,322,240) causal Transformer LM."""
 
 from __future__ import annotations
 

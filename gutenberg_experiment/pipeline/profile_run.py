@@ -35,7 +35,7 @@ PROFILE_MANIFEST = Path(__file__).resolve().parents[2] / "artifacts" / "profile_
 
 # Full-run token budgets (pre-registered Transformer cap + measured full-corpus encode scale).
 FULL_TRAIN_TOKENS = TRANSFORMER_MAX_TRAIN_TOKENS
-# Measured full 20-book train encode on prior manifest builds (~5.27M after 8k BPE).
+# Measured full 20-book train encode on prior manifest builds (~5.27M tokens after 8k BPE).
 FULL_TRAIN_ENCODE_TOKENS_ESTIMATE = 5_270_000
 FULL_TEST_SCORED_TOKENS_ESTIMATE = 380_000
 

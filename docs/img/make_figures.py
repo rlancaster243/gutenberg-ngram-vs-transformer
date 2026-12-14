@@ -128,7 +128,7 @@ def pipeline():
         "Smoothed n-gram\ncounts fit on train tokens\n(shared tokenizer)\norder tuned over 3 to 7 on validation\nselected order: %d" % R["ngram_order"],
         "ngram", 8.8)
     box(ax, 43, ya, 34, ha,
-        "Transformer (shared tokenizer)\nAdamW, batch 16 x 256 tokens\nstops at 5,000,000 tokens or 60 min\nbest checkpoint by validation loss\nrun 9: %s tokens" % fmt(PB["training_tokens_processed"]),
+        "Transformer (shared tokenizer)\nAdamW, batch 16 x 256 tokens\nstops at the 5,000,000-token cap\nor after 60 min\nbest checkpoint by validation loss\nrun 9: %s tokens" % fmt(PB["training_tokens_processed"]),
         "trans", 8.8)
     box(ax, 82, ya, 34, ha,
         "nanochat GPT (own BPE, vocab 8192)\nbatch 4 x 256 tokens, same two caps\nbf16 on GPU\nrun 9: %s tokens" % fmt(NC["tokens_processed"]),
@@ -247,7 +247,7 @@ def ngram():
 def transformer():
     W, H = 100, 112
     fig, ax = canvas(10, 10 * H / W, W, H)
-    title(ax, W, H, "Transformer (shared BPE tokenizer)", "Pre-norm decoder, tied input/output embedding: 5,322,240 parameters")
+    title(ax, W, H, "Transformer (shared BPE tokenizer)", "Pre-norm decoder, tied input/output embedding: ~5.3M parameters (5,322,240)")
     cx, bw = 8, 52
     box(ax, cx, 98, bw, 7, "Token ids (up to 256)", "data", 10, bold_first=False)
     box(ax, cx, 84, bw, 10, "Embeddings\ntoken 8192 x 256 (2,097,152)\n+ learned position 256 x 256 (65,536)", "trans", 9.5)
@@ -275,7 +275,7 @@ def transformer():
 def nanochat():
     W, H = 100, 118
     fig, ax = canvas(10, 10 * H / W, W, H)
-    title(ax, W, H, "nanochat GPT (own BPE tokenizer)", "Vendored subset, depth 4: %s parameters" % fmt(NC["param_total"]))
+    title(ax, W, H, "nanochat GPT (own BPE tokenizer)", "Vendored subset, depth 4: ~11.5M parameters (%s)" % fmt(NC["param_total"]))
     cx, bw = 8, 52
     box(ax, cx, 104, bw, 7, "Token ids (up to 256)", "data", 10, bold_first=False)
     box(ax, cx, 90, bw, 10, "Token embedding 8192 x 256 (2,097,152)\nRMS norm; no learned positions\n(rotary position encoding inside attention)", "nano", 9.2)

@@ -1,4 +1,4 @@
-"""Build and validate ~5M-parameter nanochat GPT for the experiment."""
+"""Build and validate the nanochat GPT (~5.2M non-embedding parameters, ~11.5M total)."""
 
 from __future__ import annotations
 
